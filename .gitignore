@@ -1,0 +1,18 @@
+# IDEs and Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS generated files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Dependencies (if any in future)
+node_modules/
+vendor/
+
+# Local config (optional, but good practice if we split config later)
+# api/config.php 
+# Keeping config.php for now as it is required for the project to run out of the box and has empty password.

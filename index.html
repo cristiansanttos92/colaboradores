@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciamento de Colaboradores</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <!-- Ícones (opcional, usando FontAwesome CDN ou apenas texto) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Cabeçalho Fixo -->
+    <header class="header-fixo">
+        <div class="container header-content">
+            <h1>Colaboradores</h1>
+            
+            <div class="controles">
+                <button id="btn-adicionar" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Adicionar
+                </button>
+                
+                <div class="pesquisa-wrapper">
+                    <input type="text" id="input-pesquisa" placeholder="Pesquisar por nome ou matrícula...">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+
+                <select id="filtro-setor">
+                    <option value="">Todos os Setores</option>
+                    <!-- Opções serão preenchidas ou fixas -->
+                    <option value="Loja">Loja</option>
+                    <option value="Frios">Frios</option>
+                    <option value="Hortfrut">Hortfrut</option>
+                    <option value="Fatiados">Fatiados</option>
+                    <option value="Açougue">Açougue</option>
+                    <option value="Padaria">Padaria</option>
+                    <option value="Cafeteria">Cafeteria</option>
+                    <option value="Frente de Caixa">Frente de Caixa</option>
+                    <option value="Cadastro">Cadastro</option>
+                    <option value="Depósito">Depósito</option>
+                    <option value="RM">RM</option>
+                    <option value="Trocas">Trocas</option>
+                    <option value="Cartazista">Cartazista</option>
+                    <option value="Conferente de Datas">Conferente de Datas</option>
+                    <option value="Estoquista">Estoquista</option>
+                    <option value="Cartão">Cartão</option>
+                    <option value="Prevenção de Perdas">Prevenção de Perdas</option>
+                    <option value="Manutenção">Manutenção</option>
+                    <option value="E-commerce">E-commerce</option>
+                    <option value="Refeitório">Refeitório</option>
+                    <option value="Apoio à Gerência">Apoio à Gerência</option>
+                    <option value="Assistente Administrativo">Assistente Administrativo</option>
+                    <option value="RH">RH</option>
+                    <option value="Gerente">Gerente</option>
+                    <option value="Supervisor Administrativo">Supervisor Administrativo</option>
+                    <option value="Supervisor Operacional">Supervisor Operacional</option>
+                </select>
+
+                <div class="view-toggle">
+                    <button id="btn-list" class="active" title="Lista"><i class="fas fa-list"></i></button>
+                    <button id="btn-grid" title="Grade"><i class="fas fa-th"></i></button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="container main-content">
+        <!-- A tabela/grid será renderizada aqui via JS -->
+        <div id="lista-colaboradores" class="modo-lista">
+            <!-- Cabeçalho da Lista (apenas visível em modo lista) -->
+            <div class="lista-header">
+                <span>Nome Completo</span>
+                <span>Matrícula</span>
+                <span>Setor</span>
+                <span>Status</span>
+                <span>Ações</span>
+            </div>
+            <div id="colaboradores-container">
+                <!-- Itens serão injetados aqui -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal de Cadastro/Edição -->
+    <div id="modal-colaborador" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modal-titulo">Adicionar Colaborador</h2>
+            <form id="form-colaborador">
+                <input type="hidden" id="colaborador-id">
+                
+                <div class="form-group">
+                    <label for="nome">Nome Completo</label>
+                    <input type="text" id="nome" name="nome" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="matricula">Matrícula</label>
+                    <input type="text" id="matricula" name="matricula" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="setor">Setor</label>
+                    <select id="setor" name="setor" required>
+                        <option value="">Selecione...</option>
+                        <option value="Loja">Loja</option>
+                        <option value="Frios">Frios</option>
+                        <option value="Hortfrut">Hortfrut</option>
+                        <option value="Fatiados">Fatiados</option>
+                        <option value="Açougue">Açougue</option>
+                        <option value="Padaria">Padaria</option>
+                        <option value="Cafeteria">Cafeteria</option>
+                        <option value="Frente de Caixa">Frente de Caixa</option>
+                        <option value="Cadastro">Cadastro</option>
+                        <option value="Depósito">Depósito</option>
+                        <option value="RM">RM</option>
+                        <option value="Trocas">Trocas</option>
+                        <option value="Cartazista">Cartazista</option>
+                        <option value="Conferente de Datas">Conferente de Datas</option>
+                        <option value="Estoquista">Estoquista</option>
+                        <option value="Cartão">Cartão</option>
+                        <option value="Prevenção de Perdas">Prevenção de Perdas</option>
+                        <option value="Manutenção">Manutenção</option>
+                        <option value="E-commerce">E-commerce</option>
+                        <option value="Refeitório">Refeitório</option>
+                        <option value="Apoio à Gerência">Apoio à Gerência</option>
+                        <option value="Assistente Administrativo">Assistente Administrativo</option>
+                        <option value="RH">RH</option>
+                        <option value="Gerente">Gerente</option>
+                        <option value="Supervisor Administrativo">Supervisor Administrativo</option>
+                        <option value="Supervisor Operacional">Supervisor Operacional</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="status">Status</label>
+                    <select id="status" name="status" required>
+                        <option value="Ativo">Ativo</option>
+                        <option value="Inativo">Inativo</option>
+                        <option value="Férias">Férias</option>
+                        <option value="Afastado">Afastado</option>
+                    </select>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                    <button type="button" class="btn btn-secondary close-modal">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
